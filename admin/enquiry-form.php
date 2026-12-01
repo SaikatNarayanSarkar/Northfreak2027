@@ -32,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $form['email'];
     $phone = $form['phone'];
     $packageId = null;
+    $isRishopHomestay = $form['package_id'] === '';
     $guests = filter_var($form['guests'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     $roomsNeeded = filter_var($form['rooms_needed'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     $characterLength = static function (string $value): int {
@@ -43,8 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Enter a valid name, email address, and phone number.';
     } elseif ($guests === false || $roomsNeeded === false) {
         $error = 'Guest and room counts must be positive whole numbers.';
-    } elseif ($roomsNeeded > 6) {
-        $error = 'Rooms needed cannot be greater than 6.';
+    } elseif ($roomsNeeded > ($isRishopHomestay ? 6 : 49)) {
+        $error = $isRishopHomestay
+            ? 'Rooms needed cannot be greater than 6.'
+            : 'Rooms needed must be less than 50.';
     } elseif (($form['check_in'] === '') !== ($form['check_out'] === '')) {
         $error = 'Enter both stay dates, or leave both blank.';
     } elseif ($form['plan'] !== '' && !in_array($form['plan'], ['stay', 'meals', 'stay_meals'], true)) {
@@ -64,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    if ($error === '' && $form['check_in'] !== '') {
+    if ($error === '' && $isRishopHomestay && $form['check_in'] !== '') {
         $availableRooms = min(6, count_available_rooms($pdo, $form['check_in'], $form['check_out']));
         if ($roomsNeeded > $availableRooms) {
             $error = "Rooms needed cannot exceed the $availableRooms available room(s) for these dates.";
@@ -157,7 +160,7 @@ include __DIR__ . '/../includes/admin_header.php';
     </div>
     <div>
       <label class="field-label" for="guest-rooms">Rooms needed</label>
-      <input id="guest-rooms" required min="1" max="6" type="number" name="rooms_needed" value="<?= e($form['rooms_needed']) ?>" class="field">
+      <input id="guest-rooms" required min="1" max="<?= $form['package_id'] === '' ? 6 : 49 ?>" type="number" name="rooms_needed" value="<?= e($form['rooms_needed']) ?>" class="field">
     </div>
     <div class="sm:col-span-2">
       <label class="field-label" for="guest-plan">Plan</label>
@@ -179,5 +182,13 @@ include __DIR__ . '/../includes/admin_header.php';
     <button type="submit" class="btn-primary"><i class="fa-solid fa-user-plus"></i> Add Guest</button>
   </div>
 </form>
+
+<script>
+  const guestPackage = document.getElementById('guest-package');
+  const guestRooms = document.getElementById('guest-rooms');
+  guestPackage.addEventListener('change', () => {
+    guestRooms.max = guestPackage.value === '' ? '6' : '49';
+  });
+</script>
 
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>
