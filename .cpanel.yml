@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - /bin/mkdir -p /home1/north987/public_html
+    - /bin/cp -R -- * /home1/north987/public_html
