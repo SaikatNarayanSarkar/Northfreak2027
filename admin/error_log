@@ -1,0 +1,308 @@
+[14-Jul-2026 16:04:40 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.room_id' in 'where clause' in /home1/north987/public_html/v2/php-homestay/admin/rooms.php:6
+Stack trace:
+#0 /home1/north987/public_html/v2/php-homestay/admin/rooms.php(6): PDO->query('\r\n  SELECT r.*,...')
+#1 {main}
+  thrown in /home1/north987/public_html/v2/php-homestay/admin/rooms.php on line 6
+[14-Jul-2026 16:04:48 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.room_id' in 'where clause' in /home1/north987/public_html/v2/php-homestay/admin/rooms.php:6
+Stack trace:
+#0 /home1/north987/public_html/v2/php-homestay/admin/rooms.php(6): PDO->query('\r\n  SELECT r.*,...')
+#1 {main}
+  thrown in /home1/north987/public_html/v2/php-homestay/admin/rooms.php on line 6
+[14-Jul-2026 16:07:19 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.room_id' in 'where clause' in /home1/north987/public_html/v2/php-homestay/admin/rooms.php:6
+Stack trace:
+#0 /home1/north987/public_html/v2/php-homestay/admin/rooms.php(6): PDO->query('\r\n  SELECT r.*,...')
+#1 {main}
+  thrown in /home1/north987/public_html/v2/php-homestay/admin/rooms.php on line 6
+[14-Jul-2026 16:08:14 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.room_id' in 'where clause' in /home1/north987/public_html/v2/php-homestay/admin/rooms.php:6
+Stack trace:
+#0 /home1/north987/public_html/v2/php-homestay/admin/rooms.php(6): PDO->query('\r\n  SELECT r.*,...')
+#1 {main}
+  thrown in /home1/north987/public_html/v2/php-homestay/admin/rooms.php on line 6
+[14-Jul-2026 16:11:06 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.room_id' in 'where clause' in /home1/north987/public_html/v2/php-homestay/admin/rooms.php:6
+Stack trace:
+#0 /home1/north987/public_html/v2/php-homestay/admin/rooms.php(6): PDO->query('\r\n  SELECT r.*,...')
+#1 {main}
+  thrown in /home1/north987/public_html/v2/php-homestay/admin/rooms.php on line 6
+[08-Aug-2026 14:35:49 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:172
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 172
+[08-Aug-2026 14:37:14 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:172
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 172
+[08-Aug-2026 14:49:38 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:172
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 172
+[08-Aug-2026 14:50:20 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:172
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 172
+[08-Aug-2026 14:53:53 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:172
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 172
+[08-Aug-2026 14:54:07 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:172
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 172
+[08-Aug-2026 14:55:34 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:172
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 172
+[08-Aug-2026 15:46:32 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 15:46:40 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 22:15:19 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 22:17:32 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 23:41:15 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 23:41:35 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 23:44:11 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 23:48:07 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 23:49:14 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 23:50:15 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 23:54:06 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[08-Aug-2026 23:54:39 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:03:04 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:13:43 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:18:49 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:20:30 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:21:52 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:24:58 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:26:08 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:27:19 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:27:47 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:28:42 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:29:47 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:30:00 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 00:34:26 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:103
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 103
+[09-Aug-2026 00:34:54 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:103
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 103
+[09-Aug-2026 00:35:04 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:103
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 103
+[09-Aug-2026 00:38:59 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:103
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 103
+[09-Aug-2026 00:39:23 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:103
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 103
+[09-Aug-2026 01:16:48 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:64
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 64
+[09-Aug-2026 01:30:59 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:64
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 64
+[09-Aug-2026 01:31:11 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:64
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 64
+[09-Aug-2026 01:31:38 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:64
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 64
+[09-Aug-2026 01:32:26 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:64
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 64
+[09-Aug-2026 01:32:40 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:64
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 64
+[09-Aug-2026 01:41:45 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 12:27:07 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 12:27:41 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:02:51 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:03:07 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:07:38 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:07:43 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:21:02 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:23:09 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:23:13 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:23:57 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:23:59 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:24:05 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/package-form.php:112
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:24:48 Asia/Kolkata] PHP Warning:  Undefined variable $g in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:24:48 Asia/Kolkata] PHP Warning:  Trying to access array offset on null in /home1/north987/public_html/admin/package-form.php on line 112
+[09-Aug-2026 13:24:48 Asia/Kolkata] PHP Warning:  Undefined variable $g in /home1/north987/public_html/admin/package-form.php on line 116
+[09-Aug-2026 13:24:48 Asia/Kolkata] PHP Warning:  Trying to access array offset on null in /home1/north987/public_html/admin/package-form.php on line 116
+[09-Aug-2026 14:27:45 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/admin/blog-form.php:103
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/admin/blog-form.php on line 103
+[13-Aug-2026 14:51:28 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 14:52:25 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 14:52:59 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 14:54:06 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 14:54:46 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 14:55:53 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 14:56:51 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 14:57:28 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 14:59:55 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 15:00:37 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:95
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(95): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 95
+[13-Aug-2026 15:02:17 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'location' at row 1 in /home1/north987/public_html/admin/package-save.php:89
+Stack trace:
+#0 /home1/north987/public_html/admin/package-save.php(89): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/admin/package-save.php on line 89

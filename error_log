@@ -1,0 +1,187 @@
+[08-Aug-2026 14:27:03 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/package-detail.php:26
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/package-detail.php on line 26
+[08-Aug-2026 14:33:17 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/package-detail.php:26
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/package-detail.php on line 26
+[08-Aug-2026 14:33:55 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/package-detail.php:26
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/package-detail.php on line 26
+[08-Aug-2026 14:47:51 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[08-Aug-2026 14:59:44 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/package-detail.php:26
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/package-detail.php on line 26
+[08-Aug-2026 15:01:27 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/package-detail.php:26
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/package-detail.php on line 26
+[08-Aug-2026 15:04:38 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/package-detail.php:92
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/package-detail.php on line 92
+[08-Aug-2026 16:05:10 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[08-Aug-2026 16:05:30 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[08-Aug-2026 22:20:09 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[08-Aug-2026 23:41:51 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 00:47:22 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 00:47:28 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 00:50:13 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:16:28 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:17:03 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:17:11 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:17:17 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:17:29 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:17:38 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:17:42 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:17:52 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:30:34 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:30:54 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:32:20 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 01:32:58 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 13:51:04 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[09-Aug-2026 13:51:14 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function image_url() in /home1/north987/public_html/blog-detail.php:58
+Stack trace:
+#0 {main}
+  thrown in /home1/north987/public_html/blog-detail.php on line 58
+[27-Nov-2026 02:38:33 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60318-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:43:15 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '61218-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:43:21 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '61221-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:43:27 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60325-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:43:34 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60327-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:43:38 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60509-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:43:44 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60509-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:43:52 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60512-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:43:56 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60513-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:51:12 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '61218-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:51:18 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '61221-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:51:25 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60325-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:55:08 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '61221-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 02:55:15 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '60325-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
+[27-Nov-2026 03:04:38 Asia/Kolkata] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '61218-02-20' for column 'check_in' at row 1 in /home1/north987/public_html/submit-enquiry.php:35
+Stack trace:
+#0 /home1/north987/public_html/submit-enquiry.php(35): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home1/north987/public_html/submit-enquiry.php on line 35
