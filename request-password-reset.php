@@ -37,12 +37,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     . "Use this link within 10 minutes to choose a new password:\n"
                     . $resetUrl . "\n\n"
                     . "If you did not request this, you can ignore this email.";
-                $headers = "From: NorthFreak <" . CONTACT_EMAIL . ">\r\n"
+                $headers = "From: NorthFreak <" . ADMIN_RESET_EMAIL . ">\r\n"
                     . "Content-Type: text/plain; charset=UTF-8\r\n";
 
-                if (!mail(ADMIN_RESET_EMAIL, $subject, $body, $headers)) {
+                $mailWarning = null;
+                set_error_handler(static function (int $severity, string $message) use (&$mailWarning): bool {
+                    if ($severity !== E_WARNING) {
+                        return false;
+                    }
+                    $mailWarning = $message;
+                    return true;
+                }, E_WARNING);
+                try {
+                    $mailSent = mail(ADMIN_RESET_EMAIL, $subject, $body, $headers);
+                } finally {
+                    restore_error_handler();
+                }
+
+                if (!$mailSent) {
                     $pdo->prepare('DELETE FROM password_resets WHERE token_hash = ?')->execute([$tokenHash]);
-                    error_log('NorthFreak password reset email could not be sent.');
+                    error_log('NorthFreak password reset email could not be sent: ' . ($mailWarning ?? 'mail() returned false.'));
                     $error = 'We could not send the reset email right now. Please try again later.';
                 }
             } else {
