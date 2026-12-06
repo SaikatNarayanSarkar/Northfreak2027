@@ -49,7 +49,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     return true;
                 }, E_WARNING);
                 try {
-                    $mailSent = mail(ADMIN_RESET_EMAIL, $subject, $body, $headers);
+                    $mailSent = mail(ADMIN_RESET_RECIPIENT, $subject, $body, $headers);
+
+if ($mailSent) {
+    error_log('Password reset email sent successfully');
+} else {
+    error_log('Password reset email failed');
+}
                 } finally {
                     restore_error_handler();
                 }
@@ -64,10 +70,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if (!$error) {
-                $message = 'If the admin account is available, a password reset link has been sent to ' . ADMIN_RESET_EMAIL . '.';
+                $message = 'If the admin account is available, a password reset link has been sent to ' . ADMIN_RESET_RECIPIENT . '.';
             }
         } else {
-            $message = 'If the admin account is available, a password reset link has been sent to ' . ADMIN_RESET_EMAIL . '.';
+            $message = 'If the admin account is available, a password reset link has been sent to ' . ADMIN_RESET_RECIPIENT . '.';
         }
     }
 }
@@ -86,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <main class="w-full max-w-md bg-white rounded-2xl border border-earth-100 p-8">
     <div class="text-xs uppercase tracking-[0.3em] text-earth-500">Admin access</div>
     <h1 class="font-serif text-3xl text-forest-900 mt-2">Reset password</h1>
-    <p class="text-sm text-ink/60 mt-3">We’ll send a one-time reset link to <?= e(ADMIN_RESET_EMAIL) ?>. The link expires in 10 minutes.</p>
+    <p class="text-sm text-ink/60 mt-3">We’ll send a one-time reset link to <?= e(ADMIN_RESET_RECIPIENT) ?>. The link expires in 10 minutes.</p>
 
     <?php if ($error): ?>
       <div role="alert" class="mt-6 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"><?= e($error) ?></div>
