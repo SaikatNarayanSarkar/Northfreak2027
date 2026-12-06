@@ -70,10 +70,13 @@ account has no password, leave `DB_PASS` unset.
 - **Admin panel**: `http://localhost/php-homestay/admin/login.php`
 
 ### 6. Default Admin Credentials
-- **Username**: `admin`
-- **Password**: `admin123`
+- **Username**: `saikatsarkar@northfreak.com`
 
-> Change these immediately after first login via database or seed script.
+For an existing database, run `database/migrations/20261206_password_reset.sql`
+once to add the reset-token table and update the default admin credentials.
+Change the initial password immediately after signing in.
+Password reset emails use PHP's `mail()` function; configure mail delivery in
+the PHP/web-host environment. Reset links expire after 10 minutes.
 
 ---
 

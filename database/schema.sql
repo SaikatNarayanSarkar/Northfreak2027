@@ -17,11 +17,18 @@ CREATE TABLE admins (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- Seed admin: username=admin, password=admin123
--- Hash generated with password_hash('admin123', PASSWORD_DEFAULT)
+-- Default admin: username=saikatsarkar@northfreak.com
 INSERT INTO admins (username, password_hash) VALUES
-('admin', '$2y$10$xF1qVnLSPZ.fFCbS22W24.uqRqNvvo3NnOD76jvgY6e8MocBORrhu');
--- Password: admin123  (verified bcrypt hash — works with PHP password_verify)
+('saikatsarkar@northfreak.com', '$2y$10$oVZT0VBAVPIYswK7g6ce/uc2ITbPFDqD.jzlEkMGmr/c/b.zoQlga');
+
+CREATE TABLE password_resets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    token_hash VARCHAR(255) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    KEY idx_password_resets_user_id (user_id),
+    KEY idx_password_resets_token_hash (token_hash)
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------
 -- Packages
