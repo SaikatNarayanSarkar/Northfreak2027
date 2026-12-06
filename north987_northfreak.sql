@@ -39,7 +39,21 @@ CREATE TABLE `admins` (
 --
 
 INSERT INTO `admins` (`id`, `username`, `password_hash`, `created_at`) VALUES
-(1, 'northfreak', '$2y$10$II.29LvCA8OoGDPVUnFWM.0tHB3y6T7XfYkLSqA6KZ/Fgxpvf15Li', '2026-07-14 15:47:30');
+(1, 'saikatsarkar@northfreak.com', '$2y$10$oVZT0VBAVPIYswK7g6ce/uc2ITbPFDqD.jzlEkMGmr/c/b.zoQlga', '2026-07-14 15:47:30');
+
+--
+-- Table structure for table `password_resets`
+--
+
+CREATE TABLE `password_resets` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `token_hash` varchar(255) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_password_resets_user_id` (`user_id`),
+  KEY `idx_password_resets_token_hash` (`token_hash`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 

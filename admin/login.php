@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/password_reset.php';
 // echo password_hash('N0rthfreak@2025', PASSWORD_DEFAULT); //$2y$10$7VfK3z4wnqpY1zEgXYCQy./4GC.1mx2U69qyV37KNSCSCgUNDI9Yq
 // If already logged in, redirect to dashboard
 if (!empty($_SESSION['admin_id'])) {
@@ -103,8 +104,8 @@ tailwind.config = { theme: { extend: {
     <form method="post" class="mt-8 space-y-5">
       <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
       <div>
-        <label class="field-label">Username</label>
-        <input required autofocus type="text" name="username" class="field" placeholder="admin">
+        <label class="field-label">User ID / email</label>
+        <input required autofocus type="email" name="username" class="field" value="<?= e($_POST['username'] ?? ADMIN_RESET_EMAIL) ?>" autocomplete="username">
       </div>
       <div>
         <label class="field-label">Password</label>
@@ -115,6 +116,14 @@ tailwind.config = { theme: { extend: {
       </button>
     </form>
 
+
+    <a href="<?= SITE_URL ?>/request-password-reset.php" class="mt-5 block text-sm text-forest-700 hover:underline">Forgot password?</a>
+
+    <?php if (isset($_GET['reset'])): ?>
+      <div class="mt-4 p-3 rounded-lg bg-green-50 border border-green-200 text-sm text-green-700">
+        Your password has been updated. Sign in with your new password.
+      </div>
+    <?php endif; ?>
 
     <a href="<?= SITE_URL ?>/index.php" class="mt-8 inline-flex items-center gap-2 text-sm text-earth-500 hover:text-forest-700">
       <i class="fa-solid fa-arrow-left text-xs"></i> Back to website
