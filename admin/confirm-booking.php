@@ -342,10 +342,10 @@ $rooms_input_max = max(1, $maxRoomsNeeded);
           <div>
             <label class="field-label" for="edit-plan">Plan</label>
             <select id="edit-plan" name="plan" class="field">
-              <option value="">Not specified</option>
-              <option value="stay" <?= $enq['plan'] === 'stay' ? 'selected' : '' ?>>Stay</option>
-              <option value="meals" <?= $enq['plan'] === 'meals' ? 'selected' : '' ?>>Meals</option>
-              <option value="stay_meals" <?= $enq['plan'] === 'stay_meals' ? 'selected' : '' ?>>Stay + Meals</option>
+              <option value="">Only Stay</option>
+              <option value="stay" <?= $enq['plan'] === 'stay' ? 'selected' : '' ?>>Stay with Breakfast</option>
+              <option value="meals" <?= $enq['plan'] === 'meals' ? 'selected' : '' ?>>Stay with Evening Snacks - Dinner - Breakfast</option>
+              <option value="stay_meals" <?= $enq['plan'] === 'stay_meals' ? 'selected' : '' ?>>Stay with Lunch - Evening Snacks - Dinner - Breakfast</option>
             </select>
           </div>
           <div class="sm:col-span-2">

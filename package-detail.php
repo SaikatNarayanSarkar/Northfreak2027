@@ -184,21 +184,21 @@ include __DIR__ . '/includes/header.php';
                 <input type="radio" name="plan" value="stay" class="sr-only" <?php if (($pkg['ishomestay'])): ?>required<?php endif; ?>>
                 <span class="plan-radio-body">
                   <i class="fa-solid fa-bed text-forest-700 mb-1"></i>
-                  <span class="plan-radio-title">Only Stay</span>
+                  <span class="plan-radio-title">Stay with Breakfast</span>
                 </span>
               </label>
               <label class="plan-radio">
                 <input type="radio" name="plan" value="meals" class="sr-only">
                 <span class="plan-radio-body">
                   <i class="fa-solid fa-utensils text-forest-700 mb-1"></i>
-                  <span class="plan-radio-title">Only Meals</span>
+                  <span class="plan-radio-title">Stay with Evening Snacks - Dinner - Breakfast</span>
                 </span>
               </label>
               <label class="plan-radio">
                 <input type="radio" name="plan" value="stay_meals" class="sr-only" <?php if (($pkg['ishomestay'])): ?>checked<?php endif; ?>>
                 <span class="plan-radio-body">
                   <i class="fa-solid fa-mug-hot text-forest-700 mb-1"></i>
-                  <span class="plan-radio-title">Stay + 4 Meals</span>
+                  <span class="plan-radio-title">Stay with Lunch - Evening Snacks - Dinner - Breakfast</span>
                 </span>
               </label>
             </div>

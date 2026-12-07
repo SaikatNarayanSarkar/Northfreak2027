@@ -165,8 +165,8 @@ include __DIR__ . '/../includes/admin_header.php';
     <div class="sm:col-span-2">
       <label class="field-label" for="guest-plan">Plan</label>
       <select id="guest-plan" name="plan" class="field">
-        <option value="">Not specified</option>
-        <?php foreach (['stay' => 'Stay', 'meals' => 'Meals', 'stay_meals' => 'Stay + Meals'] as $planValue => $planLabel): ?>
+        <option value="">Only Stay</option>
+        <?php foreach (['stay' => 'Stay with Breakfast', 'meals' => 'Stay with Evening Snacks - Dinner - Breakfast', 'stay_meals' => 'Stay with Lunch - Evening Snacks - Dinner - Breakfast'] as $planValue => $planLabel): ?>
           <option value="<?= e($planValue) ?>" <?= $form['plan'] === $planValue ? 'selected' : '' ?>><?= e($planLabel) ?></option>
         <?php endforeach; ?>
       </select>

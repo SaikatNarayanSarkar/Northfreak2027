@@ -91,9 +91,11 @@ function image_url(?string $path): string {
 
 function plan_label(?string $plan): string {
     switch ($plan) {
-        case 'stay':       return 'Only Stay';
-        case 'meals':      return 'Only Meals';
-        case 'stay_meals': return 'Stay + 4 Meals';
+        case null:
+        case '':           return 'Only Stay';
+        case 'stay':       return 'Stay with Breakfast';
+        case 'meals':      return 'Stay with Evening Snacks - Dinner - Breakfast';
+        case 'stay_meals': return 'Stay with Lunch - Evening Snacks - Dinner - Breakfast';
         default:           return '—';
     }
 }
