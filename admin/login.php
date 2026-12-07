@@ -107,14 +107,33 @@ tailwind.config = { theme: { extend: {
         <input required autofocus type="text" name="username" class="field" placeholder="admin">
       </div>
       <div>
-        <label class="field-label">Password</label>
-        <input required type="password" name="password" class="field" placeholder="••••••••">
+        <label for="password" class="field-label">Password</label>
+        <div class="relative">
+          <input required id="password" type="password" name="password" class="field pr-12" placeholder="••••••••">
+          <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-earth-500 hover:text-forest-700" aria-label="Show password" aria-controls="password" aria-pressed="false">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
       <button type="submit" class="btn-primary w-full">
         Sign in <i class="fa-solid fa-arrow-right"></i>
       </button>
     </form>
 
+    <script>
+      const passwordInput = document.getElementById('password');
+      const togglePassword = document.getElementById('toggle-password');
+      const passwordIcon = togglePassword.querySelector('i');
+
+      togglePassword.addEventListener('click', () => {
+        const isVisible = passwordInput.type === 'text';
+        passwordInput.type = isVisible ? 'password' : 'text';
+        togglePassword.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+        togglePassword.setAttribute('aria-pressed', String(!isVisible));
+        passwordIcon.classList.toggle('fa-eye', isVisible);
+        passwordIcon.classList.toggle('fa-eye-slash', !isVisible);
+      });
+    </script>
 
     <a href="<?= SITE_URL ?>/index.php" class="mt-8 inline-flex items-center gap-2 text-sm text-earth-500 hover:text-forest-700">
       <i class="fa-solid fa-arrow-left text-xs"></i> Back to website

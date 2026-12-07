@@ -34,7 +34,7 @@ define('CONTACT_ADDRESS', "Northfreak Tour & Travel, Gazole bus stand, Gazole, M
 // Local
 // define('SITE_NAME', 'NorthFreak');
 // define('SITE_TAGLINE', 'Homestays & Journeys of West Bengal');
-// define('SITE_URL', 'http://localhost/Northfreak2026');
+// define('SITE_URL', 'http://localhost/Northfreak2027-main');
 
 // define('CONTACT_EMAIL', 'northfreakadventure@gmail.com');
 // define('CONTACT_PHONE', '+91 80137 00860');
