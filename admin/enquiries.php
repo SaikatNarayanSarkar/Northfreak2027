@@ -266,8 +266,12 @@ include __DIR__ . '/../includes/admin_header.php';
           throw new Error('The booking summary could not be found.');
         }
         summary = template.content.firstElementChild.cloneNode(true);
+        summary.style.width = Math.max(
+          1,
+          Math.min(700, document.documentElement.clientWidth - 24)
+        ) + 'px';
         exportOverlay = document.createElement('div');
-        exportOverlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:24px;background:rgba(0,0,0,.65);';
+        exportOverlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:flex-start;overflow:auto;box-sizing:border-box;padding:12px;background:rgba(0,0,0,.65);';
         summary.style.margin = '0 auto';
         exportOverlay.appendChild(summary);
         document.body.appendChild(exportOverlay);
@@ -279,8 +283,8 @@ include __DIR__ . '/../includes/admin_header.php';
             scale: 2,
             useCORS: true,
             backgroundColor: '#faf7f2',
-            windowWidth: Math.max(document.documentElement.clientWidth, summary.scrollWidth + 48),
-            windowHeight: Math.max(document.documentElement.clientHeight, summary.scrollHeight + 48),
+            windowWidth: Math.max(document.documentElement.clientWidth, summary.scrollWidth + 24),
+            windowHeight: Math.max(document.documentElement.clientHeight, summary.scrollHeight + 24),
             scrollX: 0,
             scrollY: 0
           },
