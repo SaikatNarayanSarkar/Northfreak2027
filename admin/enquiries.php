@@ -201,7 +201,7 @@ include __DIR__ . '/../includes/admin_header.php';
                       </div>
                     <?php endif; ?>
                     <?php if ($summaryNights !== null): ?>
-                      <p style="font-size:11px;color:rgba(250,247,242,.5);margin:16px 0 0;line-height:1.5;">
+                      <p data-summary-footer style="font-size:11px;color:rgba(250,247,242,.5);margin:16px 0 0;line-height:1.5;">
                         Every selected room is held for the entire <?= $summaryNights ?>-night range. No other booking can be confirmed for those dates.
                       </p>
                     <?php endif; ?>
@@ -266,29 +266,41 @@ include __DIR__ . '/../includes/admin_header.php';
           throw new Error('The booking summary could not be found.');
         }
         summary = template.content.firstElementChild.cloneNode(true);
-        summary.style.width = Math.max(
-          1,
-          Math.min(700, document.documentElement.clientWidth - 24)
-        ) + 'px';
+        const baseSummaryWidth = 648;
+        const summaryScale = Math.min(1, Math.max(1, document.documentElement.clientWidth - 24) / baseSummaryWidth);
+        summary.style.width = baseSummaryWidth + 'px';
+        summary.style.minHeight = '1145px';
+        summary.style.display = 'flex';
+        summary.style.flexDirection = 'column';
+        summary.style.zoom = summaryScale;
+        const footer = summary.querySelector('[data-summary-footer]');
+        if (footer) {
+          footer.style.marginTop = 'auto';
+          footer.style.paddingTop = '16px';
+        }
         exportOverlay = document.createElement('div');
         exportOverlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:flex-start;overflow:auto;box-sizing:border-box;padding:12px;background:rgba(0,0,0,.65);';
         summary.style.margin = '0 auto';
         exportOverlay.appendChild(summary);
         document.body.appendChild(exportOverlay);
+        const summaryBounds = summary.getBoundingClientRect();
+        const pageMargin = 12;
+        const pageWidth = 210;
+        const pageHeight = ((pageWidth - pageMargin * 2) * summaryBounds.height / summaryBounds.width) + pageMargin * 2;
         await window.html2pdf().set({
-          margin: 12,
+          margin: pageMargin,
           filename: button.dataset.filename,
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: {
             scale: 2,
             useCORS: true,
             backgroundColor: '#faf7f2',
-            windowWidth: Math.max(document.documentElement.clientWidth, summary.scrollWidth + 24),
+            windowWidth: Math.max(document.documentElement.clientWidth, baseSummaryWidth + 24),
             windowHeight: Math.max(document.documentElement.clientHeight, summary.scrollHeight + 24),
             scrollX: 0,
             scrollY: 0
           },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          jsPDF: { unit: 'mm', format: [pageWidth, pageHeight], orientation: 'portrait' }
         }).from(summary).save();
       } catch (error) {
         console.error('Booking summary PDF download failed:', error);
