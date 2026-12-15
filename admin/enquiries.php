@@ -14,7 +14,10 @@ if (in_array($filter, ['pending','confirmed','cancelled'], true)) {
 $stmt = $pdo->prepare("SELECT e.*, p.title AS package_title, p.slug AS package_slug,
                               (SELECT GROUP_CONCAT(r.room_number ORDER BY r.room_number SEPARATOR ', ')
                                  FROM booking_rooms br JOIN rooms r ON r.id = br.room_id
-                                 WHERE br.enquiry_id = e.id) AS assigned_rooms
+                                 WHERE br.enquiry_id = e.id) AS assigned_rooms,
+                              (SELECT GROUP_CONCAT(CONCAT(r.room_number, ' — ', r.name) ORDER BY r.room_number SEPARATOR ' | ')
+                                 FROM booking_rooms br JOIN rooms r ON r.id = br.room_id
+                                 WHERE br.enquiry_id = e.id) AS assigned_room_details
                        FROM enquiries e
                        LEFT JOIN packages p ON p.id = e.package_id
                        $where
@@ -153,10 +156,57 @@ include __DIR__ . '/../includes/admin_header.php';
                   </button>
                 </form>
               <?php elseif ($r['status'] === 'confirmed'): ?>
+                <button type="button"
+                        class="download-booking-summary flex w-full items-center justify-center gap-1.5 whitespace-normal px-3 py-1.5 mb-1 rounded-full bg-gold-500 text-forest-900 text-center text-xs hover:bg-gold-400 transition"
+                        data-summary-id="booking-summary-<?= (int)$r['id'] ?>"
+                        data-filename="booking-summary-<?= e(preg_replace('/[^A-Za-z0-9_-]/', '-', $r['booking_code'] ?: (string)$r['id'])) ?>.pdf">
+                  <i class="fa-solid fa-download text-[10px]"></i>Download
+                </button>
                 <a href="<?= SITE_URL ?>/admin/confirm-booking.php?id=<?= (int)$r['id'] ?>"
                    class="flex w-full items-center justify-center gap-1.5 whitespace-normal px-3 py-1.5 rounded-full border border-forest-900 text-center text-forest-900 text-xs hover:bg-forest-900 hover:text-mist transition">
                   <i class="fa-solid fa-pen text-[10px]"></i>Edit Booking
                 </a>
+                <?php
+                  $summaryNights = ($r['check_in'] && $r['check_out'])
+                    ? max(1, (int)round((strtotime($r['check_out']) - strtotime($r['check_in'])) / 86400))
+                    : null;
+                ?>
+                <template id="booking-summary-<?= (int)$r['id'] ?>">
+                  <div style="box-sizing:border-box;width:700px;padding:32px;border-radius:20px;background:#1f3a2b;color:#faf7f2;font-family:Inter,Arial,sans-serif;">
+                    <div style="color:#d9b872;font-size:10px;letter-spacing:4px;text-transform:uppercase;">Booking Summary</div>
+                    <div style="font-family:'Playfair Display',Georgia,serif;font-size:28px;margin-top:8px;color:#d9b872;">
+                      <?= !empty($r['booking_code']) ? e($r['booking_code']) : '#' . (int)$r['id'] ?>
+                    </div>
+                    <div style="font-size:14px;color:rgba(250,247,242,.7);margin-top:4px;"><?= e($r['name']) ?></div>
+                    <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(250,247,242,.1);font-size:14px;">
+                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Check-in</span><span><?= $r['check_in'] ? date('M j, Y', strtotime($r['check_in'])) : '—' ?></span></div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Check-out</span><span><?= $r['check_out'] ? date('M j, Y', strtotime($r['check_out'])) : '—' ?></span></div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Nights</span><span><?= $summaryNights ?? '—' ?></span></div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Guests</span><span><?= (int)$r['guests'] ?></span></div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Rooms wanted</span><span><?= (int)$r['rooms_needed'] ?></span></div>
+                      <div style="display:flex;justify-content:space-between;"><span style="color:rgba(250,247,242,.6);">Plan</span><span style="color:#d9b872;text-align:right;max-width:70%;"><?= e(plan_label($r['plan'])) ?></span></div>
+                      <?php if (!empty($r['assigned_room_details'])): ?>
+                        <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(250,247,242,.1);">
+                          <div style="color:rgba(250,247,242,.6);margin-bottom:8px;">Current rooms</div>
+                          <?php foreach (explode(' | ', $r['assigned_room_details']) as $roomDetail): ?>
+                            <div style="color:#d9b872;font-size:12px;margin-bottom:4px;">· <?= e($roomDetail) ?></div>
+                          <?php endforeach; ?>
+                        </div>
+                      <?php endif; ?>
+                    </div>
+                    <?php if (!empty($r['message'])): ?>
+                      <div style="margin-top:20px;">
+                        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,247,242,.6);margin-bottom:4px;">Notes / Message</div>
+                        <div style="font-size:14px;color:rgba(250,247,242,.8);line-height:1.6;"><?= nl2br(e($r['message'])) ?></div>
+                      </div>
+                    <?php endif; ?>
+                    <?php if ($summaryNights !== null): ?>
+                      <p style="font-size:11px;color:rgba(250,247,242,.5);margin:16px 0 0;line-height:1.5;">
+                        Every selected room is held for the entire <?= $summaryNights ?>-night range. No other booking can be confirmed for those dates.
+                      </p>
+                    <?php endif; ?>
+                  </div>
+                </template>
                 <form method="post" action="<?= SITE_URL ?>/admin/confirm-booking.php" class="mt-1">
                   <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                   <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
@@ -184,5 +234,67 @@ include __DIR__ . '/../includes/admin_header.php';
     </table>
   </div>
 </div>
+
+<script>
+  let bookingPdfLibrary;
+  function loadBookingPdfLibrary() {
+    if (window.html2pdf) return Promise.resolve();
+    if (!bookingPdfLibrary) {
+      bookingPdfLibrary = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+        script.onload = resolve;
+        script.onerror = () => {
+          bookingPdfLibrary = null;
+          reject(new Error('The PDF library could not be loaded.'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return bookingPdfLibrary;
+  }
+
+  document.querySelectorAll('.download-booking-summary').forEach(button => {
+    button.addEventListener('click', async () => {
+      let summary;
+      let exportOverlay;
+      button.disabled = true;
+      try {
+        await loadBookingPdfLibrary();
+        const template = document.getElementById(button.dataset.summaryId);
+        if (!template || !template.content.firstElementChild) {
+          throw new Error('The booking summary could not be found.');
+        }
+        summary = template.content.firstElementChild.cloneNode(true);
+        exportOverlay = document.createElement('div');
+        exportOverlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:24px;background:rgba(0,0,0,.65);';
+        summary.style.margin = '0 auto';
+        exportOverlay.appendChild(summary);
+        document.body.appendChild(exportOverlay);
+        await window.html2pdf().set({
+          margin: 12,
+          filename: button.dataset.filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#faf7f2',
+            windowWidth: Math.max(document.documentElement.clientWidth, summary.scrollWidth + 48),
+            windowHeight: Math.max(document.documentElement.clientHeight, summary.scrollHeight + 48),
+            scrollX: 0,
+            scrollY: 0
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(summary).save();
+      } catch (error) {
+        console.error('Booking summary PDF download failed:', error);
+        alert('Could not download the booking summary. Please try again.');
+      } finally {
+        if (exportOverlay) exportOverlay.remove();
+        button.disabled = false;
+      }
+    });
+  });
+</script>
 
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>
