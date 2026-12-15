@@ -462,7 +462,7 @@ $rooms_input_max = max(1, $maxRoomsNeeded);
 
   <!-- RIGHT: summary -->
   <div>
-    <div class="bg-forest-900 text-mist rounded-2xl p-6 sticky top-24">
+    <div id="booking-summary-card" class="bg-forest-900 text-mist rounded-2xl p-6 sticky top-24">
       <div class="text-gold-400 text-[10px] tracking-[0.3em] uppercase">Booking Summary</div>
       <div class="font-serif text-2xl mt-2">
         <?= !empty($enq['booking_code']) ? '<span class="font-mono text-gold-400">' . e($enq['booking_code']) . '</span>' : '#' . (int)$enq['id'] ?>

@@ -14,10 +14,7 @@ if (in_array($filter, ['pending','confirmed','cancelled'], true)) {
 $stmt = $pdo->prepare("SELECT e.*, p.title AS package_title, p.slug AS package_slug,
                               (SELECT GROUP_CONCAT(r.room_number ORDER BY r.room_number SEPARATOR ', ')
                                  FROM booking_rooms br JOIN rooms r ON r.id = br.room_id
-                                 WHERE br.enquiry_id = e.id) AS assigned_rooms,
-                              (SELECT GROUP_CONCAT(CONCAT(r.room_number, ' — ', r.name) ORDER BY r.room_number SEPARATOR ' | ')
-                                 FROM booking_rooms br JOIN rooms r ON r.id = br.room_id
-                                 WHERE br.enquiry_id = e.id) AS assigned_room_details
+                                 WHERE br.enquiry_id = e.id) AS assigned_rooms
                        FROM enquiries e
                        LEFT JOIN packages p ON p.id = e.package_id
                        $where
@@ -158,7 +155,7 @@ include __DIR__ . '/../includes/admin_header.php';
               <?php elseif ($r['status'] === 'confirmed'): ?>
                 <button type="button"
                         class="download-booking-summary flex w-full items-center justify-center gap-1.5 whitespace-normal px-3 py-1.5 mb-1 rounded-full bg-gold-500 text-forest-900 text-center text-xs hover:bg-gold-400 transition"
-                        data-summary-id="booking-summary-<?= (int)$r['id'] ?>"
+                        data-summary-url="<?= SITE_URL ?>/admin/confirm-booking.php?id=<?= (int)$r['id'] ?>"
                         data-filename="booking-summary-<?= e(preg_replace('/[^A-Za-z0-9_-]/', '-', $r['booking_code'] ?: (string)$r['id'])) ?>.pdf">
                   <i class="fa-solid fa-download text-[10px]"></i>Download
                 </button>
@@ -166,47 +163,6 @@ include __DIR__ . '/../includes/admin_header.php';
                    class="flex w-full items-center justify-center gap-1.5 whitespace-normal px-3 py-1.5 rounded-full border border-forest-900 text-center text-forest-900 text-xs hover:bg-forest-900 hover:text-mist transition">
                   <i class="fa-solid fa-pen text-[10px]"></i>Edit Booking
                 </a>
-                <?php
-                  $summaryNights = ($r['check_in'] && $r['check_out'])
-                    ? max(1, (int)round((strtotime($r['check_out']) - strtotime($r['check_in'])) / 86400))
-                    : null;
-                ?>
-                <template id="booking-summary-<?= (int)$r['id'] ?>">
-                  <div style="box-sizing:border-box;width:700px;padding:32px;border-radius:20px;background:#1f3a2b;color:#faf7f2;font-family:Inter,Arial,sans-serif;">
-                    <div style="color:#d9b872;font-size:10px;letter-spacing:4px;text-transform:uppercase;">Booking Summary</div>
-                    <div style="font-family:'Playfair Display',Georgia,serif;font-size:28px;margin-top:8px;color:#d9b872;">
-                      <?= !empty($r['booking_code']) ? e($r['booking_code']) : '#' . (int)$r['id'] ?>
-                    </div>
-                    <div style="font-size:14px;color:rgba(250,247,242,.7);margin-top:4px;"><?= e($r['name']) ?></div>
-                    <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(250,247,242,.1);font-size:14px;">
-                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Check-in</span><span><?= $r['check_in'] ? date('M j, Y', strtotime($r['check_in'])) : '—' ?></span></div>
-                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Check-out</span><span><?= $r['check_out'] ? date('M j, Y', strtotime($r['check_out'])) : '—' ?></span></div>
-                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Nights</span><span><?= $summaryNights ?? '—' ?></span></div>
-                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Guests</span><span><?= (int)$r['guests'] ?></span></div>
-                      <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><span style="color:rgba(250,247,242,.6);">Rooms wanted</span><span><?= (int)$r['rooms_needed'] ?></span></div>
-                      <div style="display:flex;justify-content:space-between;"><span style="color:rgba(250,247,242,.6);">Plan</span><span style="color:#d9b872;text-align:right;max-width:70%;"><?= e(plan_label($r['plan'])) ?></span></div>
-                      <?php if (!empty($r['assigned_room_details'])): ?>
-                        <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(250,247,242,.1);">
-                          <div style="color:rgba(250,247,242,.6);margin-bottom:8px;">Current rooms</div>
-                          <?php foreach (explode(' | ', $r['assigned_room_details']) as $roomDetail): ?>
-                            <div style="color:#d9b872;font-size:12px;margin-bottom:4px;">· <?= e($roomDetail) ?></div>
-                          <?php endforeach; ?>
-                        </div>
-                      <?php endif; ?>
-                    </div>
-                    <?php if (!empty($r['message'])): ?>
-                      <div style="margin-top:20px;">
-                        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,247,242,.6);margin-bottom:4px;">Notes / Message</div>
-                        <div style="font-size:14px;color:rgba(250,247,242,.8);line-height:1.6;"><?= nl2br(e($r['message'])) ?></div>
-                      </div>
-                    <?php endif; ?>
-                    <?php if ($summaryNights !== null): ?>
-                      <p data-summary-footer style="font-size:11px;color:rgba(250,247,242,.5);margin:16px 0 0;line-height:1.5;">
-                        Every selected room is held for the entire <?= $summaryNights ?>-night range. No other booking can be confirmed for those dates.
-                      </p>
-                    <?php endif; ?>
-                  </div>
-                </template>
                 <form method="post" action="<?= SITE_URL ?>/admin/confirm-booking.php" class="mt-1">
                   <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                   <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
@@ -236,77 +192,106 @@ include __DIR__ . '/../includes/admin_header.php';
 </div>
 
 <script>
-  let bookingPdfLibrary;
-  function loadBookingPdfLibrary() {
-    if (window.html2pdf) return Promise.resolve();
-    if (!bookingPdfLibrary) {
-      bookingPdfLibrary = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-        script.onload = resolve;
-        script.onerror = () => {
-          bookingPdfLibrary = null;
-          reject(new Error('The PDF library could not be loaded.'));
-        };
-        document.head.appendChild(script);
-      });
-    }
-    return bookingPdfLibrary;
+  function loadHtml2Canvas(doc) {
+    if (doc.defaultView.html2canvas) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = doc.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('The image capture library could not be loaded.'));
+      doc.head.appendChild(script);
+    });
+  }
+
+  function loadJsPdf() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('The PDF library could not be loaded.'));
+      document.head.appendChild(script);
+    });
   }
 
   document.querySelectorAll('.download-booking-summary').forEach(button => {
     button.addEventListener('click', async () => {
-      let summary;
-      let exportOverlay;
+      let frame;
+      let pdfUrl;
       button.disabled = true;
       try {
-        await loadBookingPdfLibrary();
-        const template = document.getElementById(button.dataset.summaryId);
-        if (!template || !template.content.firstElementChild) {
-          throw new Error('The booking summary could not be found.');
+        const frameWidth = Math.max(320, document.documentElement.clientWidth);
+        frame = document.createElement('iframe');
+        frame.title = 'Booking summary image source';
+        frame.setAttribute('aria-hidden', 'true');
+        frame.style.cssText = 'position:fixed;left:0;top:0;width:' + frameWidth + 'px;height:' + Math.max(800, window.innerHeight) + 'px;opacity:0;pointer-events:none;z-index:-1;border:0;';
+
+        const frameLoaded = new Promise((resolve, reject) => {
+          frame.addEventListener('load', resolve, { once: true });
+          frame.addEventListener('error', () => reject(new Error('The booking page could not be loaded.')), { once: true });
+        });
+        frame.src = button.dataset.summaryUrl;
+        document.body.appendChild(frame);
+        await frameLoaded;
+
+        const doc = frame.contentDocument;
+        if (!doc || !frame.contentWindow) {
+          throw new Error('The booking page could not be accessed.');
         }
-        summary = template.content.firstElementChild.cloneNode(true);
-        const baseSummaryWidth = 648;
-        const summaryScale = Math.min(1, Math.max(1, document.documentElement.clientWidth - 24) / baseSummaryWidth);
-        summary.style.width = baseSummaryWidth + 'px';
-        summary.style.minHeight = '1145px';
-        summary.style.display = 'flex';
-        summary.style.flexDirection = 'column';
-        summary.style.zoom = summaryScale;
-        const footer = summary.querySelector('[data-summary-footer]');
-        if (footer) {
-          footer.style.marginTop = 'auto';
-          footer.style.paddingTop = '16px';
+        if (doc.fonts && doc.fonts.ready) await doc.fonts.ready;
+
+        const section = doc.evaluate(
+          '/html/body/div[2]/div/div[3]/div[2]',
+          doc,
+          null,
+          frame.contentWindow.XPathResult.FIRST_ORDERED_NODE_TYPE,
+          null
+        ).singleNodeValue;
+        const summary = section && section.querySelector('#booking-summary-card')
+          ? section.querySelector('#booking-summary-card')
+          : doc.getElementById('booking-summary-card');
+        if (!summary) {
+          throw new Error('The booking summary section could not be found on the booking page.');
         }
-        exportOverlay = document.createElement('div');
-        exportOverlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:flex-start;overflow:auto;box-sizing:border-box;padding:12px;background:rgba(0,0,0,.65);';
-        summary.style.margin = '0 auto';
-        exportOverlay.appendChild(summary);
-        document.body.appendChild(exportOverlay);
-        const summaryBounds = summary.getBoundingClientRect();
-        const pageMargin = 12;
+
+        summary.scrollIntoView({ block: 'center' });
+        await new Promise(resolve => frame.contentWindow.requestAnimationFrame(() => frame.contentWindow.requestAnimationFrame(resolve)));
+        await loadHtml2Canvas(doc);
+        await loadJsPdf();
+
+        const canvas = await frame.contentWindow.html2canvas(summary, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#faf7f2',
+          logging: false
+        });
         const pageWidth = 210;
-        const pageHeight = ((pageWidth - pageMargin * 2) * summaryBounds.height / summaryBounds.width) + pageMargin * 2;
-        await window.html2pdf().set({
-          margin: pageMargin,
-          filename: button.dataset.filename,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: '#faf7f2',
-            windowWidth: Math.max(document.documentElement.clientWidth, baseSummaryWidth + 24),
-            windowHeight: Math.max(document.documentElement.clientHeight, summary.scrollHeight + 24),
-            scrollX: 0,
-            scrollY: 0
-          },
-          jsPDF: { unit: 'mm', format: [pageWidth, pageHeight], orientation: 'portrait' }
-        }).from(summary).save();
+        const pageHeight = pageWidth * canvas.height / canvas.width;
+        const pdf = new window.jspdf.jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: [pageWidth, pageHeight],
+          compress: true
+        });
+        pdf.addImage(canvas, 'PNG', 0, 0, pageWidth, pageHeight, undefined, 'FAST');
+        const pdfBlob = pdf.output('blob');
+        if (!pdfBlob.size) {
+          throw new Error('The booking summary PDF is empty.');
+        }
+        pdfUrl = URL.createObjectURL(pdfBlob);
+        const link = document.createElement('a');
+        link.href = pdfUrl;
+        link.download = button.dataset.filename;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
       } catch (error) {
         console.error('Booking summary PDF download failed:', error);
-        alert('Could not download the booking summary. Please try again.');
+        alert('Could not download the booking summary PDF. Please try again.');
       } finally {
-        if (exportOverlay) exportOverlay.remove();
+        if (frame) frame.remove();
+        if (pdfUrl) window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 10000);
         button.disabled = false;
       }
     });
