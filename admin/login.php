@@ -7,38 +7,74 @@ if (!empty($_SESSION['admin_id'])) {
 }
 
 $error = '';
+$answerHash = '$2y$10$rNhD2GXjbCvoZfdBaV9vrOhaXi37D2gtZUIugOYbtBZrkNPV31H/u';
+$pendingAdminId = $_SESSION['admin_login_pending_id'] ?? null;
+$pendingAt = $_SESSION['admin_login_pending_at'] ?? null;
+$challengeActive = is_int($pendingAdminId)
+    && $pendingAdminId > 0
+    && is_int($pendingAt)
+    && $pendingAt <= time()
+    && time() - $pendingAt <= 300;
+
+if (!$challengeActive) {
+    unset($_SESSION['admin_login_pending_id'], $_SESSION['admin_login_pending_at']);
+    if ($pendingAdminId !== null) {
+        $error = 'Your sign-in attempt expired. Please enter your credentials again.';
+    }
+}
+
+if (isset($_GET['restart'])) {
+    unset($_SESSION['admin_login_pending_id'], $_SESSION['admin_login_pending_at']);
+    redirect(SITE_URL . '/admin/login.php');
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_check($_POST['csrf'] ?? '')) {
         $error = 'Session expired — please try again.';
     } else {
-        $u = trim($_POST['username'] ?? '');
-        $p = $_POST['password'] ?? '';
-        $stmt = $pdo->prepare("SELECT * FROM admins WHERE username=? LIMIT 1");
-        $stmt->execute([$u]);
-        $row = $stmt->fetch();
+        $step = $_POST['step'] ?? '';
+        if ($step === 'credentials') {
+            unset($_SESSION['admin_login_pending_id'], $_SESSION['admin_login_pending_at']);
+            $challengeActive = false;
 
-        // Verify with password_verify; also accept legacy plain "admin123" for seed row
-        // and immediately re-hash it so subsequent logins use a real hash.
-        $ok = false;
-        if ($row) {
-            if (password_verify($p, $row['password_hash'])) {
-                $ok = true;
-            } 
-            // elseif ($u === 'admin' && $p === 'admin123') {
-            //     $new = password_hash('admin123', PASSWORD_DEFAULT);
-            //     $pdo->prepare("UPDATE admins SET password_hash=? WHERE id=?")->execute([$new, $row['id']]);
-            //     $ok = false;
-            // }
-        }
+            $u = trim($_POST['username'] ?? '');
+            $p = $_POST['password'] ?? '';
+            $stmt = $pdo->prepare("SELECT * FROM admins WHERE username=? LIMIT 1");
+            $stmt->execute([$u]);
+            $row = $stmt->fetch();
 
-        if ($ok) {
-            session_regenerate_id(true);
-            $_SESSION['admin_id']       = (int)$row['id'];
-            $_SESSION['admin_username'] = $row['username'];
-            redirect(SITE_URL . '/admin/index.php');
+            if ($row && password_verify($p, $row['password_hash'])) {
+                session_regenerate_id(true);
+                $_SESSION['admin_login_pending_id'] = (int)$row['id'];
+                $_SESSION['admin_login_pending_at'] = time();
+                $challengeActive = true;
+                $error = '';
+            } else {
+                $error = 'Invalid username or password.';
+            }
+        } elseif ($step === 'answer' && $challengeActive) {
+            $answer = strtolower(trim($_POST['animal'] ?? ''));
+            if (password_verify($answer, $answerHash)) {
+                $stmt = $pdo->prepare('SELECT id, username FROM admins WHERE id = ? LIMIT 1');
+                $stmt->execute([$pendingAdminId]);
+                $row = $stmt->fetch();
+
+                if ($row) {
+                    session_regenerate_id(true);
+                    unset($_SESSION['admin_login_pending_id'], $_SESSION['admin_login_pending_at']);
+                    $_SESSION['admin_id'] = (int)$row['id'];
+                    $_SESSION['admin_username'] = $row['username'];
+                    redirect(SITE_URL . '/admin/index.php');
+                }
+
+                unset($_SESSION['admin_login_pending_id'], $_SESSION['admin_login_pending_at']);
+                $challengeActive = false;
+                $error = 'Your admin account could not be found. Please sign in again.';
+            } else {
+                $error = 'That answer is incorrect. Please try again.';
+            }
         } else {
-            $error = 'Invalid username or password.';
+            $error = 'Your sign-in attempt expired. Please enter your credentials again.';
         }
     }
 }
@@ -92,7 +128,7 @@ tailwind.config = { theme: { extend: {
 
     <div class="text-xs uppercase tracking-[0.3em] text-earth-500">Sign in</div>
     <h2 class="font-serif text-3xl sm:text-4xl text-forest-900 mt-2">Admin access</h2>
-    <p class="text-sm text-ink/60 mt-2">Enter your credentials to continue.</p>
+    <p class="text-sm text-ink/60 mt-2"><?= $challengeActive ? 'Confirm your security answer to continue.' : 'Enter your credentials to continue.' ?></p>
 
     <?php if ($error): ?>
       <div class="mt-6 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
@@ -102,24 +138,41 @@ tailwind.config = { theme: { extend: {
 
     <form method="post" class="mt-8 space-y-5">
       <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
-      <div>
-        <label class="field-label">Username</label>
-        <input required autofocus type="text" name="username" class="field" placeholder="admin">
-      </div>
-      <div>
-        <label for="password" class="field-label">Password</label>
-        <div class="relative">
-          <input required id="password" type="password" name="password" class="field pr-12" placeholder="••••••••">
-          <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-earth-500 hover:text-forest-700" aria-label="Show password" aria-controls="password" aria-pressed="false">
-            <i class="fa-solid fa-eye" aria-hidden="true"></i>
-          </button>
+      <?php if ($challengeActive): ?>
+        <input type="hidden" name="step" value="answer">
+        <div>
+          <label for="animal" class="field-label">What is your favourite animal?</label>
+          <input required autofocus id="animal" type="text" name="animal" class="field" autocomplete="off" autocapitalize="none" spellcheck="false">
         </div>
-      </div>
-      <button type="submit" class="btn-primary w-full">
-        Sign in <i class="fa-solid fa-arrow-right"></i>
-      </button>
+        <button type="submit" class="btn-primary w-full">
+          Enter <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      <?php else: ?>
+        <input type="hidden" name="step" value="credentials">
+        <div>
+          <label class="field-label">Username</label>
+          <input required autofocus type="text" name="username" class="field" placeholder="admin" autocomplete="username">
+        </div>
+        <div>
+          <label for="password" class="field-label">Password</label>
+          <div class="relative">
+            <input required id="password" type="password" name="password" class="field pr-12" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-earth-500 hover:text-forest-700" aria-label="Show password" aria-controls="password" aria-pressed="false">
+              <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full">
+          Sign in <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      <?php endif; ?>
     </form>
 
+    <?php if ($challengeActive): ?>
+      <a href="<?= SITE_URL ?>/admin/login.php?restart=1" class="mt-4 inline-flex text-sm text-earth-500 hover:text-forest-700">Use different credentials</a>
+    <?php endif; ?>
+
+    <?php if (!$challengeActive): ?>
     <script>
       const passwordInput = document.getElementById('password');
       const togglePassword = document.getElementById('toggle-password');
@@ -134,6 +187,7 @@ tailwind.config = { theme: { extend: {
         passwordIcon.classList.toggle('fa-eye-slash', !isVisible);
       });
     </script>
+    <?php endif; ?>
 
     <a href="<?= SITE_URL ?>/index.php" class="mt-8 inline-flex items-center gap-2 text-sm text-earth-500 hover:text-forest-700">
       <i class="fa-solid fa-arrow-left text-xs"></i> Back to website
