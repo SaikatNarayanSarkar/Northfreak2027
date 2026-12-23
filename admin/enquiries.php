@@ -4,6 +4,8 @@ require_once __DIR__ . '/../includes/auth.php';
 $page_title = 'Enquiries';
 
 $filter = $_GET['status'] ?? 'all';
+$staySort = $_GET['stay_sort'] ?? '';
+$staySort = in_array($staySort, ['asc', 'desc'], true) ? $staySort : '';
 $where  = '';
 $args   = [];
 if (in_array($filter, ['pending','confirmed','cancelled'], true)) {
@@ -11,6 +13,9 @@ if (in_array($filter, ['pending','confirmed','cancelled'], true)) {
     $args[] = $filter;
 }
 
+$orderBy = $staySort !== ''
+    ? "e.check_in $staySort, e.created_at DESC"
+    : 'e.created_at DESC';
 $stmt = $pdo->prepare("SELECT e.*, p.title AS package_title, p.slug AS package_slug,
                               (SELECT GROUP_CONCAT(r.room_number ORDER BY r.room_number SEPARATOR ', ')
                                  FROM booking_rooms br JOIN rooms r ON r.id = br.room_id
@@ -18,7 +23,7 @@ $stmt = $pdo->prepare("SELECT e.*, p.title AS package_title, p.slug AS package_s
                        FROM enquiries e
                        LEFT JOIN packages p ON p.id = e.package_id
                        $where
-                       ORDER BY e.created_at DESC");
+                       ORDER BY $orderBy");
 $stmt->execute($args);
 $rows = $stmt->fetchAll();
 
@@ -68,7 +73,16 @@ include __DIR__ . '/../includes/admin_header.php';
         <tr>
           <th class="px-6 py-3">Booking / Guest</th>
           <th class="px-6 py-3">Package</th>
-          <th class="px-6 py-3">Stay Dates</th>
+          <th class="px-6 py-3">
+            <a href="?<?= e(http_build_query([
+                'status' => $filter,
+                'stay_sort' => $staySort === 'asc' ? 'desc' : 'asc',
+            ])) ?>" class="inline-flex items-center gap-2 hover:text-forest-900"
+               aria-label="Sort by stay dates <?= $staySort === 'asc' ? 'descending' : 'ascending' ?>">
+              Stay Dates
+              <i class="fa-solid <?= $staySort === 'desc' ? 'fa-arrow-down' : 'fa-arrow-up' ?>" aria-hidden="true"></i>
+            </a>
+          </th>
           <th class="px-6 py-3">Guests / Rooms</th>
           <th class="px-6 py-3">Plan</th>
           <th class="px-6 py-3">Allocated</th>
