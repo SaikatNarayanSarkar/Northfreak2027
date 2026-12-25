@@ -4,14 +4,32 @@ require_once __DIR__ . '/../includes/auth.php';
 $page_title = 'Enquiries';
 
 $filter = $_GET['status'] ?? 'all';
+$search = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
 $staySort = $_GET['stay_sort'] ?? '';
 $staySort = in_array($staySort, ['asc', 'desc'], true) ? $staySort : '';
-$where  = '';
+$conditions = [];
 $args   = [];
 if (in_array($filter, ['pending','confirmed','cancelled'], true)) {
-    $where = 'WHERE e.status = ?';
+    $conditions[] = 'e.status = ?';
     $args[] = $filter;
 }
+if ($search !== '') {
+    $like = '%' . $search . '%';
+    $conditions[] = "(e.booking_code LIKE ?
+                      OR e.name LIKE ?
+                      OR e.email LIKE ?
+                      OR e.phone LIKE ?
+                      OR e.message LIKE ?
+                      OR DATE_FORMAT(e.created_at, '%b %e %l:%i %p') LIKE ?
+                      OR p.title LIKE ?
+                      OR COALESCE(NULLIF(p.title, ''), 'Rishop Homestay') LIKE ?
+                      OR e.check_in LIKE ?
+                      OR e.check_out LIKE ?
+                      OR DATE_FORMAT(e.check_in, '%b %e') LIKE ?
+                      OR DATE_FORMAT(e.check_out, '%b %e, %Y') LIKE ?)";
+    array_push($args, $like, $like, $like, $like, $like, $like, $like, $like, $like, $like, $like, $like);
+}
+$where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
 $orderBy = $staySort !== ''
     ? "e.check_in $staySort, e.created_at DESC"
@@ -58,10 +76,23 @@ include __DIR__ . '/../includes/admin_header.php';
 <div class="bg-mist border border-earth-100 rounded-2xl">
   <div class="p-5 border-b border-earth-100 flex flex-wrap items-center gap-3">
     <?php foreach (['all'=>'All','pending'=>'Pending','confirmed'=>'Confirmed','cancelled'=>'Cancelled'] as $k=>$v): ?>
-      <a href="?status=<?= $k ?>" class="px-4 py-2 rounded-full text-sm border <?= $filter===$k?'bg-forest-900 text-mist border-forest-900':'border-earth-100 text-forest-700 hover:bg-earth-100/50' ?>">
+      <a href="?<?= e(http_build_query(['status' => $k, 'q' => $search, 'stay_sort' => $staySort])) ?>" class="px-4 py-2 rounded-full text-sm border <?= $filter===$k?'bg-forest-900 text-mist border-forest-900':'border-earth-100 text-forest-700 hover:bg-earth-100/50' ?>">
         <?= $v ?> <span class="text-xs opacity-70">(<?= $countMap[$k] ?? 0 ?>)</span>
       </a>
     <?php endforeach; ?>
+    <form method="get" class="flex flex-wrap items-center gap-2">
+      <input type="hidden" name="status" value="<?= e($filter) ?>">
+      <?php if ($staySort !== ''): ?>
+        <input type="hidden" name="stay_sort" value="<?= e($staySort) ?>">
+      <?php endif; ?>
+      <label class="sr-only" for="enquiry-search">Search bookings</label>
+      <input id="enquiry-search" type="search" name="q" value="<?= e($search) ?>"
+             placeholder="Booking, guest, package, stay dates"
+             class="w-56 max-w-full px-4 py-2 rounded-full border border-earth-100 text-sm text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-500">
+      <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-forest-900 text-forest-900 text-sm hover:bg-forest-900 hover:text-mist transition">
+        <i class="fa-solid fa-magnifying-glass text-xs"></i>Search
+      </button>
+    </form>
     <a href="<?= SITE_URL ?>/admin/enquiry-form.php" class="ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-900 text-mist text-sm hover:bg-forest-700 transition">
       <i class="fa-solid fa-plus text-xs"></i>Add New Guest
     </a>
@@ -76,6 +107,7 @@ include __DIR__ . '/../includes/admin_header.php';
           <th class="px-6 py-3">
             <a href="?<?= e(http_build_query([
                 'status' => $filter,
+                'q' => $search,
                 'stay_sort' => $staySort === 'asc' ? 'desc' : 'asc',
             ])) ?>" class="inline-flex items-center gap-2 hover:text-forest-900"
                aria-label="Sort by stay dates <?= $staySort === 'asc' ? 'descending' : 'ascending' ?>">
