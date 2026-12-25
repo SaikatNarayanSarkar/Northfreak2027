@@ -46,29 +46,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
     }
 
     if (!$err) {
-        $exists = $pdo->prepare("SELECT status, package_id FROM enquiries WHERE id=?");
+        $exists = $pdo->prepare("SELECT status, package_id, check_in, check_out FROM enquiries WHERE id=?");
         $exists->execute([$id]);
         $enquiryState = $exists->fetch();
         if (!$enquiryState) $err = 'Enquiry not found.';
-        elseif ($check_in !== '') {
+        elseif (
+            $check_in !== ''
+            && $enquiryState['status'] === 'confirmed'
+            && ($check_in !== $enquiryState['check_in'] || $check_out !== $enquiryState['check_out'])
+        ) {
             $isRishopHomestay = empty($enquiryState['package_id']);
             if ($isRishopHomestay) {
-                $availableRoomCount = 0;
-                $activeRoomIds = $pdo->query("SELECT id FROM rooms WHERE is_active=1")->fetchAll(PDO::FETCH_COLUMN);
-                foreach ($activeRoomIds as $roomId) {
-                    if (is_room_available($pdo, (int)$roomId, $check_in, $check_out, $id)) {
-                        $availableRoomCount++;
-                    }
-                }
-                $maxRoomsNeeded = min(6, $availableRoomCount);
-                if ($rooms_needed > $maxRoomsNeeded) {
-                    $err = "Rooms needed cannot exceed the $maxRoomsNeeded available room(s) for these dates.";
-                } elseif ($enquiryState['status'] === 'confirmed') {
-                    foreach (get_room_ids_for_enquiry($pdo, $id) as $roomId) {
-                        if (!is_room_available($pdo, (int)$roomId, $check_in, $check_out, $id)) {
-                            $err = 'The current room allocation is not available for those dates.';
-                            break;
-                        }
+                foreach (get_room_ids_for_enquiry($pdo, $id) as $roomId) {
+                    if (!is_room_available($pdo, (int)$roomId, $check_in, $check_out, $id)) {
+                        $err = 'The current room allocation is not available for those dates.';
+                        break;
                     }
                 }
             }
@@ -123,6 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'confi
     $check_in  = $_POST['check_in']  ?? '';
     $check_out = $_POST['check_out'] ?? '';
     $room_ids  = $_POST['room_ids']  ?? [];
+    $requestedRooms = filter_var($_POST['rooms_needed'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 6]]);
     $packageStmt = $pdo->prepare("SELECT package_id FROM enquiries WHERE id=?");
     $packageStmt->execute([$id]);
     $packageId = $packageStmt->fetchColumn();
@@ -131,20 +124,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'confi
     $room_ids = array_values(array_unique(array_map('intval', $room_ids)));
     $room_ids = array_filter($room_ids, fn($x) => $x > 0);
 
-    $requestedRooms = false;
-    if ($id > 0) {
-        $requestedStmt = $pdo->prepare("SELECT rooms_needed FROM enquiries WHERE id=?");
-        $requestedStmt->execute([$id]);
-        $requestedRooms = filter_var($requestedStmt->fetchColumn(), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 6]]);
-    }
-
     $err = null;
     if (!$id)                                                 $err = 'Missing enquiry.';
     elseif (!$check_in || !$check_out)                        $err = 'Please set both check-in and check-out dates.';
     elseif (strtotime($check_out) <= strtotime($check_in))    $err = 'Check-out must be after check-in.';
     elseif ($isRishopHomestay && $requestedRooms === false)  $err = 'Rooms needed must be between 1 and 6 before allocating rooms.';
-    elseif ($isRishopHomestay && empty($room_ids))           $err = 'Please select at least one room.';
-    elseif ($isRishopHomestay && count($room_ids) > $requestedRooms) $err = 'You can allocate no more rooms than the guest requested.';
+    elseif ($isRishopHomestay && count($room_ids) !== $requestedRooms) $err = 'Mismatch Rooms needed and Allocate Rooms count.';
     else {
         if ($isRishopHomestay) {
             $availableRoomCount = 0;
@@ -192,10 +177,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'confi
     }
 
     // Update dates + status
-    $pdo->prepare("UPDATE enquiries
-                   SET status='confirmed', check_in=?, check_out=?
-                   WHERE id=?")
-        ->execute([$check_in, $check_out, $id]);
+    if ($isRishopHomestay) {
+        $pdo->prepare("UPDATE enquiries
+                       SET status='confirmed', check_in=?, check_out=?, rooms_needed=?
+                       WHERE id=?")
+            ->execute([$check_in, $check_out, $requestedRooms, $id]);
+    } else {
+        $pdo->prepare("UPDATE enquiries
+                       SET status='confirmed', check_in=?, check_out=?
+                       WHERE id=?")
+            ->execute([$check_in, $check_out, $id]);
+    }
 
     // Replace room assignments atomically
     $pdo->beginTransaction();
@@ -254,19 +246,12 @@ foreach ($rooms as $r) {
     $roomStatus[$r['id']] = ['available' => $available, 'blocker' => $blocker];
 }
 
-$availableRoomCount = count(array_filter($roomStatus, static function ($status) {
-    return $status['available'];
-}));
-$maxRoomsNeeded = min(6, $availableRoomCount);
-
 $page_title = 'Confirm Booking';
 include __DIR__ . '/../includes/admin_header.php';
 
 $nights       = max(1, (int)round((strtotime($check_out) - strtotime($check_in)) / 86400));
-$rooms_needed = $maxRoomsNeeded > 0
-    ? min(max(1, (int)$enq['rooms_needed']), $maxRoomsNeeded)
-    : max(1, (int)$enq['rooms_needed']);
-$rooms_input_max = max(1, $maxRoomsNeeded);
+$rooms_needed = min(6, max(1, (int)$enq['rooms_needed']));
+$rooms_input_max = 6;
 ?>
 
 <div class="mb-6">
@@ -337,7 +322,7 @@ $rooms_input_max = max(1, $maxRoomsNeeded);
           <div>
             <label class="field-label" for="edit-rooms">Rooms needed *</label>
             <input id="edit-rooms" required min="1" max="<?= $rooms_input_max ?>" type="number" name="rooms_needed" value="<?= $rooms_needed ?>" class="field">
-            <p class="mt-1 text-xs text-earth-500"><?= $availableRoomCount ?> available room<?= $availableRoomCount === 1 ? '' : 's' ?> for these dates; booked rooms are excluded. Maximum request is 6.</p>
+            <p class="mt-1 text-xs text-earth-500">Maximum request is 6. Room availability is checked when allocating rooms and confirming the booking.</p>
           </div>
           <div>
             <label class="field-label" for="edit-plan">Plan</label>
@@ -387,6 +372,7 @@ $rooms_input_max = max(1, $maxRoomsNeeded);
       <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
       <input type="hidden" name="id" value="<?= $id ?>">
       <input type="hidden" name="action" value="confirm">
+      <input type="hidden" name="rooms_needed" class="confirm-rooms-needed" value="<?= $rooms_needed ?>">
       <input type="hidden" name="check_in" value="<?= e($check_in) ?>">
       <input type="hidden" name="check_out" value="<?= e($check_out) ?>">
 
@@ -440,6 +426,9 @@ $rooms_input_max = max(1, $maxRoomsNeeded);
         </div>
 
         <div class="mt-6 flex flex-wrap gap-3">
+          <p id="confirm-rooms-warning" role="alert" aria-live="polite" hidden class="w-full text-sm text-red-700">
+            Mismatch Rooms needed and Allocate Rooms count. Select the requested number of rooms before confirming.
+          </p>
           <button type="submit" class="btn-primary text-sm"><i class="fa-solid fa-circle-check"></i> Confirm Booking</button>
           <a href="<?= SITE_URL ?>/admin/enquiries.php" class="px-5 py-3 rounded-full border border-earth-100 text-sm text-earth-700 hover:bg-earth-100/40">Cancel</a>
         </div>
@@ -501,17 +490,52 @@ $rooms_input_max = max(1, $maxRoomsNeeded);
 <script>
   const boxes = document.querySelectorAll('.room-checkbox');
   const counter = document.getElementById('room-count');
-  const requestedCount = <?= (int)$rooms_needed ?>;
+  const roomsNeededInput = document.getElementById('edit-rooms');
+  const confirmForm = document.getElementById('confirm-form');
+  const confirmRoomsInput = document.querySelector('.confirm-rooms-needed');
+  const confirmRoomsWarning = document.getElementById('confirm-rooms-warning');
+  const requestedCount = () => Number(roomsNeededInput ? roomsNeededInput.value : <?= (int)$rooms_needed ?>);
   function updateCount(){
     let selected = 0;
     boxes.forEach(b => { if (b.checked) selected++; });
+    const requested = requestedCount();
+    const selectionLimit = Number.isInteger(requested) && requested >= 1 && requested <= 6
+      ? requested
+      : 6;
     boxes.forEach(b => {
-      b.disabled = b.dataset.available !== '1' || (!b.checked && selected >= requestedCount);
+      b.disabled = b.dataset.available !== '1' || (!b.checked && selected >= selectionLimit);
     });
-    if (counter) counter.textContent = selected + ' / ' + requestedCount;
+    if (counter) counter.textContent = selected + ' / ' + requested;
   }
   boxes.forEach(b => b.addEventListener('change', updateCount));
   updateCount();
+
+  if (confirmForm && roomsNeededInput && confirmRoomsInput && confirmRoomsWarning) {
+    const roomCountsMatch = () => {
+      const requested = requestedCount();
+      return Number.isInteger(requested)
+        && requested >= 1
+        && requested <= 6
+        && document.querySelectorAll('.room-checkbox:checked').length === requested;
+    };
+
+    confirmForm.addEventListener('submit', event => {
+      if (!roomCountsMatch()) {
+        event.preventDefault();
+        confirmRoomsWarning.hidden = false;
+        return;
+      }
+      confirmRoomsInput.value = String(requestedCount());
+      confirmRoomsWarning.hidden = true;
+    });
+
+    const hideWarningWhenMatched = () => {
+      updateCount();
+      if (roomCountsMatch()) confirmRoomsWarning.hidden = true;
+    };
+    roomsNeededInput.addEventListener('input', hideWarningWhenMatched);
+    boxes.forEach(box => box.addEventListener('change', hideWarningWhenMatched));
+  }
 </script>
 
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>
