@@ -217,6 +217,15 @@ include __DIR__ . '/../includes/admin_header.php';
                     <i class="fa-solid fa-rotate-left text-[10px]"></i>Revert
                   </button>
                 </form>
+              <?php elseif ($r['status'] === 'cancelled'): ?>
+                <form method="post" action="<?= SITE_URL ?>/admin/confirm-booking.php">
+                  <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
+                  <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                  <input type="hidden" name="action" value="revert">
+                  <button class="flex w-full items-center justify-center gap-1.5 whitespace-normal px-3 py-1.5 rounded-full border border-earth-100 text-earth-700 text-xs hover:bg-earth-100/60 transition">
+                    <i class="fa-solid fa-rotate-left text-[10px]"></i>Revert to Pending
+                  </button>
+                </form>
               <?php else: ?>
                 <span class="text-xs text-earth-500">—</span>
               <?php endif; ?>
