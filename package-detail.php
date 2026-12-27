@@ -112,10 +112,12 @@ include __DIR__ . '/includes/header.php';
         <span class="eyebrow">Postcards</span>
         <h2 class="font-serif text-3xl text-forest-900 mt-3 mb-6">A glimpse of the journey</h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <?php foreach ($galleryImgs as $gp): ?>
-            <a href="<?= e(image_url($gp)) ?>" target="_blank" class="block rounded-xl overflow-hidden aspect-square group">
+          <?php foreach ($galleryImgs as $index => $gp): ?>
+            <button type="button" class="package-gallery-thumbnail block rounded-xl overflow-hidden aspect-square group"
+                    data-gallery-index="<?= (int)$index ?>"
+                    aria-label="Open journey image <?= (int)$index + 1 ?>">
               <img src="<?= e(image_url($gp)) ?>" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-            </a>
+            </button>
           <?php endforeach; ?>
         </div>
       </div>
@@ -216,5 +218,74 @@ include __DIR__ . '/includes/header.php';
     </aside>
   </div>
 </section>
+
+<?php if ($galleryImgs): ?>
+<dialog id="package-gallery-dialog" aria-label="Journey image gallery"
+        class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-transparent p-0 text-white backdrop:bg-black/90">
+  <div class="relative flex h-full w-full items-center justify-center p-4 sm:p-12">
+    <button type="button" id="package-gallery-close" aria-label="Close image gallery"
+            class="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-2xl text-white hover:bg-black/80 focus:outline-none focus:ring-2 focus:ring-white">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <button type="button" id="package-gallery-previous" aria-label="Previous image"
+            class="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-xl text-white hover:bg-black/80 focus:outline-none focus:ring-2 focus:ring-white sm:left-6">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <figure class="flex max-h-full max-w-full flex-col items-center justify-center">
+      <img id="package-gallery-image" src="" alt=""
+           class="max-h-[calc(100dvh-7rem)] max-w-full rounded-lg object-contain">
+      <figcaption id="package-gallery-count" class="mt-3 text-sm text-white/80" aria-live="polite"></figcaption>
+    </figure>
+    <button type="button" id="package-gallery-next" aria-label="Next image"
+            class="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-xl text-white hover:bg-black/80 focus:outline-none focus:ring-2 focus:ring-white sm:right-6">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</dialog>
+<script>
+  (() => {
+    const thumbnails = Array.from(document.querySelectorAll('.package-gallery-thumbnail'));
+    const dialog = document.getElementById('package-gallery-dialog');
+    const image = document.getElementById('package-gallery-image');
+    const counter = document.getElementById('package-gallery-count');
+    const closeButton = document.getElementById('package-gallery-close');
+    const previousButton = document.getElementById('package-gallery-previous');
+    const nextButton = document.getElementById('package-gallery-next');
+    let currentIndex = 0;
+
+    const showImage = (index) => {
+      currentIndex = (index + thumbnails.length) % thumbnails.length;
+      const thumbnailImage = thumbnails[currentIndex].querySelector('img');
+      image.src = thumbnailImage.src;
+      image.alt = 'Journey image ' + (currentIndex + 1) + ' of ' + thumbnails.length;
+      counter.textContent = (currentIndex + 1) + ' / ' + thumbnails.length;
+    };
+
+    thumbnails.forEach((thumbnail, index) => {
+      thumbnail.addEventListener('click', () => {
+        showImage(index);
+        dialog.showModal();
+        closeButton.focus();
+      });
+    });
+
+    previousButton.addEventListener('click', () => showImage(currentIndex - 1));
+    nextButton.addEventListener('click', () => showImage(currentIndex + 1));
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === dialog.firstElementChild) dialog.close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showImage(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showImage(currentIndex + 1);
+      }
+    });
+  })();
+</script>
+<?php endif; ?>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
