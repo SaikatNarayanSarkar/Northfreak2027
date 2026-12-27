@@ -5,6 +5,7 @@ $recent_blogs = $pdo->query("SELECT * FROM blogs ORDER BY created_at DESC LIMIT 
 
 $page_title = null;
 include __DIR__ . '/includes/header.php';
+include __DIR__ . '/includes/snowfall.php';
 ?>
 
 <!-- ============== HERO ============== -->
