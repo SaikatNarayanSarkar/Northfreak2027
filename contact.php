@@ -10,7 +10,7 @@ include __DIR__ . '/includes/header.php';
     <span class="eyebrow">Say hello</span>
     <h1 class="font-serif text-4xl sm:text-6xl text-forest-900 mt-3 leading-tight">Get in Touch</h1>
     <p class="mt-4 max-w-2xl text-ink/70 leading-relaxed">
-      Have a question, a custom trip in mind, or want to say hi? Our team in Gangtok reads every note personally.
+      Have a question, a custom trip in mind, or want to say hi? Our team in Northfreak office reads every note personally.
     </p>
   </div>
 </section>
